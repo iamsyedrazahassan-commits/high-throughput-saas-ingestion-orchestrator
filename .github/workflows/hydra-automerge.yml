@@ -84,7 +84,7 @@ jobs:
 
       - name: Update command comment with progress
         if: inputs.comment-id && steps.pre-check.outputs.state == 'OPEN'
-        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           token: ${{ steps.get-hoard-token.outputs.token }}
           comment-id: ${{ inputs.comment-id }}
@@ -116,7 +116,7 @@ jobs:
 
       - name: Early exit -- path validation failed
         if: steps.pre-check.outputs.state == 'OPEN' && steps.validate-paths.outputs.valid == 'false'
-        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           token: ${{ steps.get-hoard-token.outputs.token }}
           comment-id: ${{ inputs.comment-id }}
@@ -212,7 +212,7 @@ jobs:
 
       - name: Early exit -- required checks not passing
         if: steps.pre-check.outputs.state == 'OPEN' && steps.validate-paths.outputs.valid == 'true' && steps.verify-checks.outputs.ready == 'false'
-        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           token: ${{ steps.get-hoard-token.outputs.token }}
           comment-id: ${{ inputs.comment-id }}
@@ -476,7 +476,7 @@ jobs:
 
       - name: Update command comment with results
         if: steps.report.outputs.comment && inputs.comment-id
-        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           token: ${{ steps.get-hoard-token.outputs.token }}
           comment-id: ${{ inputs.comment-id }}
@@ -492,7 +492,7 @@ jobs:
 
       - name: Update command comment on Devin error
         if: always() && steps.check-output.outcome != 'skipped' && steps.check-output.outputs.success != 'true' && inputs.comment-id
-        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           token: ${{ steps.get-hoard-token.outputs.token }}
           comment-id: ${{ inputs.comment-id }}
